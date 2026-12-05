@@ -4,6 +4,21 @@ import json
 import os 
 from datetime import datetime
 from dotenv import load_dotenv
+import random
+
+
+#List of Gifs for !done command
+DONE_GIFS = [
+   "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTIwMW4ybXJ4amF3cGp3MWEzNDN6eGNoZ3dxNnV6OTBiYjMzbTBpMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0Iyl55kTeh71nTXy/giphy.gif"
+   "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGV3ZmhkMDhib243eDBvOXIyMjJ0NXFzbjQ1emp0czBxMnRnYnRyNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/DC88BTLaGyD6bgtAyw/giphy.gif"
+   "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExamNlMnp4d3FsZnhpN2VnaGdwY2NvcTkxemF6ZjQ1OHl4bmxzeHZxNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TG080vRGwrNBHPfKo4/200.webp"
+   "https://media2.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aGIyZGFsY3B6Zm50dWZkcWw0M3I0ZjN5Mm1iZWZwMnM3YmVuMngyZSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/4OKiERTwYyAHEjDMns/giphy.webp"
+]
+
+ADD_GIFS = [
+    "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnhrcGlyY2xhdWEwbWQ1MDN6bmJmM3U4NDR3cjR6YnZmaXg5dHJtYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/R84bEx7etWPDFafKhm/200.webp"
+    "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnpnNGt3N3Z1anhocW84ZW83aHBvbjJ1ZXpmamlrdWMyYjVjM3hxNSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/R0nn6JhamSFd2LlP6B/giphy.gif"
+]
 
 
 #load enviroment variable
@@ -80,6 +95,7 @@ async def add_task(ctx, assignee: discord.Member, due_date: str, *, description:
         f"Assigned to: {assignee.mention}\n"
         f"Due date: {due_date}"
     )
+    await ctx.send(random.choice(ADD_GIFS))
 
 #List and filter Tasks Command
 @bot.command(name="tasks_list")
@@ -133,6 +149,7 @@ async def complete_task(ctx, task_id: str):
     save_tasks
 
     await ctx.send(f"Task #{task_id} is now marked as completed!")
+    await ctx.send(random.choice(DONE_GIFS))
     
 
 bot.run(Token)
