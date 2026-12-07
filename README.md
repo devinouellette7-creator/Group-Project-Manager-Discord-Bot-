@@ -30,7 +30,7 @@ Installation
 Running the Bot
 Start the bot by running in your terminal
 
-python bot.py (or main python file name)
+python tasks.py
 
 Avaiable commands
 !help : Displays avaiable commands
