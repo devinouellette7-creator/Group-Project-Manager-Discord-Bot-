@@ -5,6 +5,7 @@ import os
 from datetime import datetime
 from dotenv import load_dotenv
 import random
+from discord.ext import tasks as dtasks
 
 
 # List of Gifs for !done command
@@ -56,6 +57,8 @@ tasks = load_tasks()
 @bot.event
 async def on_ready():
     print(f"Bot is online as {bot.user}")
+    if not check_due_dates.is_running():
+        check_due_dates.start()
 
 if Token is None:
     raise SystemExit("DISCORD_TOKEN not found. check .env")
@@ -89,7 +92,7 @@ async def add_task(ctx, assignee: discord.Member, due_date: str, *, description:
     save_tasks()
 
     await ctx.send(
-        f"Task #{task_id} created!\n"
+        f"📌Task #{task_id} created!\n"
         f"Description: {description}\n"
         f"Assigned to: {assignee.mention}\n"
         f"Due date: {due_date}"
@@ -147,6 +150,86 @@ async def complete_task(ctx, task_id: str):
 
     await ctx.send(f"Task #{task_id} is now marked as completed!")
     await ctx.send(random.choice(DONE_GIFS))
+
+#Reminder for due dates/overude tasks. sends reminders to users DM.
+REMINDER_HOUR = 0
+last_reminder_date=""
+    
+@dtasks.loop(seconds=60)
+async def check_due_dates():
+    global last_reminder_date
+    now=datetime.now()
+    today = now.strftime("%Y-%m-%d")
+
+
+    if now.hour < REMINDER_HOUR:
+        return
+
+    
+    changed = False
+
+    for task_id, task in tasks.items():
+        if task["completed"] or task ["due_date"] > today:
+            continue
+
+        if task.get("last_reminded") == today:
+            continue
+
+        if task["due_date"] < today:
+            message = f"🚨 Task # {task_id} Is OVERDUE! (was due {task['due_date']})\n Task Description: {task['description']}"
+        else: 
+            message = f"🕓 Task # {task_id} Is Due Today\n Task Description : {task['description']}"
+
+        try:
+            user=await bot.fetch_user(int(task["assignee"]))
+            await user.send(message)  #send reminder message to user DM
+            task["last_reminded"] = today
+            changed = True
+        except discord.HTTPException:
+            pass
+
+    if changed:
+        save_tasks()
+
+#Reminder for due dates/overude tasks. sends reminders to users DM.
+REMINDER_HOUR = 0
+last_reminder_date=""
+    
+@dtasks.loop(seconds=60)
+async def check_due_dates():
+    global last_reminder_date
+    now=datetime.now()
+    today = now.strftime("%Y-%m-%d")
+
+
+    if now.hour < REMINDER_HOUR:
+        return
+
+    
+    changed = False
+
+    for task_id, task in tasks.items():
+        if task["completed"] or task ["due_date"] > today:
+            continue
+
+        if task.get("last_reminded") == today:
+            continue
+
+        if task["due_date"] < today:
+            message = f"🚨 Task # {task_id} Is OVERDUE! (was due {task['due_date']})\n Task Description: {task['description']}"
+        else: 
+            message = f"🕓 Task # {task_id} Is Due Today\n Task Description : {task['description']}"
+
+        try:
+            user=await bot.fetch_user(int(task["assignee"]))
+            await user.send(message)  #send reminder message to user DM
+            task["last_reminded"] = today
+            changed = True
+        except discord.HTTPException:
+            pass
+
+    if changed:
+        save_tasks()
 
 
 # Meeting Button + Popup CMDs
