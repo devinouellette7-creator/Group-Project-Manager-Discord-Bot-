@@ -1,4 +1,4 @@
-Project Overview
+
 This Project is a Discord Bot that is a python based application desinged to provide structure to Groups working in Discord
 
 The bot Provides Commands that allow users to track completed tasks, access avaiable commands, and create metting notes templates.
@@ -9,20 +9,22 @@ Features
     - Help Command
     - Discord-based interaction
     - Task Due date Reminder Messages
-    - Automatic Backups using cron script
+    - Automatic Backups using cron script (backup_json.sh copies tasks json into /config/backups with the date in filename, please note that backups older than 14 days are deleted automatically)
+
 
 Requirements
     - Python 3 
     - Discord account
     - Discord server or server permissions to add bot
     - Required Python dependencies (stored in requirements.txt)
+    - OPTIONAL, for automatic backups: Linux system
     
 
 Installation
 1. Clone the project repository
 2. Navigate to the project directory
 3. Install reqirements (pip install -r requirements.txt)
-4. Configure The Discord Bot token using enviroment variable
+4. Configure The Discord Bot token using enviroment variable (.env)
 5. Make sure the bot has nessacry discord permissions. in our case we gave it adminstrator.
 
 Running the Bot
