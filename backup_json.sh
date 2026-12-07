@@ -1,7 +1,7 @@
 #!/bin/bash
 DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC="$DIR/tasks.json"
-DEST="/config/backups"
+DEST="{$BACKUP_DIR:-/config/backups}"
 
 if [ ! -f "$SRC" ]; then
   echo "tasks.json not found at $SRC"
