@@ -1,23 +1,58 @@
-# Technical Project Proposal Template
+Project Overview
+This Project is a Discord Bot that is a python based application desinged to provide structure to Groups working in Discord
 
-This repository contains the required materials for submitting a project proposal
-for upper-level Computer Technology courses and Capstone projects.
+The bot Provides Commands that allow users to track completed tasks, access avaiable commands, and create metting notes templates.
 
-## Purpose
-This proposal is used to:
-- Evaluate project fit and scope
-- Assess technical readiness
-- Approve or redirect project direction before implementation begins
+Features
+    - Task completion tracking
+    - Meeting notes template
+    - Help Command
+    - Discord-based interaction
+    - Task Due date Reminder Messages
+    - Automatic Backups using cron script
 
-## Instructions
-1. **Fork this repository** - please name it what you intend on naming your final project as **this will be your project repository**.  You can make this private if you'd like, but you'll need to invite at least myself to it.
-3. Complete the `proposal.md` file.
-4. Commit all changes with clear commit messages
-5. Submit the repository URL via Brightspace if part of an assignment, or send it to me via email or discord message if you are undertaking this for extra credit.
-6. **Do not get started on this project until your proposal has been approved!**
+Requirements
+    - Python 3 
+    - Discord account
+    - Discord server or server permissions to add bot
+    - Required Python dependencies (stored in requirements.txt)
+    
 
-> Proposals are evaluated on clarity, feasibility, technical understanding, and planning.  While ambition is certainly a factor you need to demonstrate you have the understanding and capacity to complete the project!
+Installation
+1. Clone the project repository
+2. Navigate to the project directory
+3. Install reqirements (pip install -r requirements.txt)
+4. Configure The Discord Bot token using enviroment variable
+5. Make sure the bot has nessacry discord permissions. in our case we gave it adminstrator.
 
-## Notes
-- This proposal is considered a *living document* until approval
-- Once approved, scope changes require instructor review as while this readme SHOULD be updated your proposal will live with your final repository in perpetuity!
+Running the Bot
+Start the bot by running in your terminal
+
+python bot.py (or main python file name)
+
+Avaiable commands
+!help : Displays avaiable commands
+!taskadd : creates task
+!tasks_list @username: gives list of tasks that are currently open. can be used with a username or without for all tasks within group
+!done (task id) : marks task as complete
+!meeting: posts a meeting notes template.
+
+Confiugration
+
+The bot requires a Discord token to connect to discord
+
+Set enviroment variable  DISCORD_TOKEN=
+
+Store the token securly using an enviroment variable. Never upload personal token publicly to GitHub etc..
+
+Troubleshooting
+
+If bot does not respond: Check that the bot is running and has required permissions
+
+Verify that enviroment variable contains the correct token
+
+Make sure dependencies are install (requirements.txt)
+
+Contributers
+Devin Ouellette
+Harrison Garcia
